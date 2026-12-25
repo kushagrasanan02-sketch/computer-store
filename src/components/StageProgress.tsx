@@ -19,8 +19,8 @@ export function StageProgress({
 }: StageProgressProps) {
   return (
     <div
-      className={`no-scrollbar flex items-center overflow-x-auto ${
-        variant === 'compact' ? 'gap-1.5' : 'gap-1.5 pb-1'
+      className={`no-scrollbar flex snap-x items-center overflow-x-auto ${
+        variant === 'compact' ? 'gap-1.5' : 'gap-2 pb-1'
       }`}
       role="tablist"
       aria-label="Assembly stages"
@@ -40,7 +40,7 @@ export function StageProgress({
             role="tab"
             aria-selected={isActive}
             onClick={() => onSelectStage(index)}
-            className={`group flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 ${
+            className={`group flex min-h-[38px] shrink-0 snap-start items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 lg:min-h-0 lg:px-2.5 ${
               isActive
                 ? 'border-[#448AFF]/60 bg-[#448AFF]/15 text-[#F5F7FF]'
                 : isSelected && status === 'incompatible'

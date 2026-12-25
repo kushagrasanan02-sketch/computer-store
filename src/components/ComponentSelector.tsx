@@ -244,7 +244,7 @@ export function ComponentSelector({
                     type="button"
                     onClick={() => onRemoveProduct(category)}
                     aria-label={`Remove ${CATEGORY_LABELS[category]}`}
-                    className="flex h-8 items-center gap-1 rounded-md border border-white/10 px-2 text-xs text-[#9CA3AF] transition-colors hover:border-rose-400/50 hover:text-rose-300 whitespace-nowrap"
+                    className="flex h-9 items-center gap-1 rounded-md border border-white/10 px-2.5 text-xs text-[#9CA3AF] transition-colors hover:border-rose-400/50 hover:text-rose-300 whitespace-nowrap sm:h-8 sm:px-2"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Remove</span>
@@ -260,7 +260,7 @@ export function ComponentSelector({
                         onClick={() => onUpdateQuantity(category, selectedEntry.quantity - 1)}
                         disabled={selectedEntry.quantity <= 1}
                         aria-label="Decrease quantity"
-                        className="flex h-7 w-7 items-center justify-center rounded-md border border-white/12 text-[#F5F7FF] transition-colors hover:border-[#448AFF]/60 disabled:opacity-40"
+                        className="flex h-9 w-9 items-center justify-center rounded-md border border-white/12 text-[#F5F7FF] transition-colors hover:border-[#448AFF]/60 disabled:opacity-40 sm:h-7 sm:w-7"
                       >
                         <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -272,7 +272,7 @@ export function ComponentSelector({
                         onClick={() => onUpdateQuantity(category, selectedEntry.quantity + 1)}
                         disabled={selectedEntry.quantity >= 4}
                         aria-label="Increase quantity"
-                        className="flex h-7 w-7 items-center justify-center rounded-md border border-white/12 text-[#F5F7FF] transition-colors hover:border-[#448AFF]/60 disabled:opacity-40"
+                        className="flex h-9 w-9 items-center justify-center rounded-md border border-white/12 text-[#F5F7FF] transition-colors hover:border-[#448AFF]/60 disabled:opacity-40 sm:h-7 sm:w-7"
                       >
                         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -304,14 +304,14 @@ export function ComponentSelector({
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={`Search ${stage.title.toLowerCase()}…`}
                   aria-label={`Search ${stage.title}`}
-                  className="h-10 w-full rounded-lg border border-white/10 bg-[#11131A] pr-9 pl-9 text-sm text-[#F5F7FF] placeholder:text-[#9CA3AF]/70 transition-colors focus:border-[#448AFF]/70 focus:outline-none"
+                  className="h-11 w-full rounded-lg border border-white/10 bg-[#11131A] pr-9 pl-9 text-base text-[#F5F7FF] placeholder:text-[#9CA3AF]/70 transition-colors focus:border-[#448AFF]/70 focus:outline-none sm:h-10 sm:text-sm"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Clear search"
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[#9CA3AF] hover:text-[#F5F7FF]"
+                    className="absolute top-1/2 right-1.5 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-[#9CA3AF] hover:text-[#F5F7FF]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -327,7 +327,7 @@ export function ComponentSelector({
                     onChange={(e) =>
                       setFilterValues((prev) => ({ ...prev, [cfg.key]: e.target.value }))
                     }
-                    className="h-8 rounded-md border border-white/10 bg-[#11131A] px-2.5 text-xs text-[#F5F7FF] transition-colors focus:border-[#448AFF]/70 focus:outline-none"
+                    className="h-10 rounded-md border border-white/10 bg-[#11131A] px-2.5 text-base text-[#F5F7FF] transition-colors focus:border-[#448AFF]/70 focus:outline-none sm:h-8 sm:text-xs"
                   >
                     {cfg.options.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -341,7 +341,7 @@ export function ComponentSelector({
                   type="button"
                   onClick={() => setHideIncompatible((prev) => !prev)}
                   aria-pressed={hideIncompatible}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors whitespace-nowrap sm:h-8 sm:px-2.5 ${
                     hideIncompatible
                       ? 'border-[#448AFF]/60 bg-[#448AFF]/15 text-[#448AFF]'
                       : 'border-white/10 bg-[#11131A] text-[#9CA3AF] hover:text-[#F5F7FF]'

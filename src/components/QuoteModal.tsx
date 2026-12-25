@@ -117,19 +117,19 @@ export function QuoteModal({
       aria-modal="true"
       aria-labelledby="quote-modal-title"
     >
-      <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/10 bg-[#11131A] p-6 shadow-2xl rig-scroll">
+      <div className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/10 bg-[#11131A] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl rig-scroll sm:p-6">
         <button
           type="button"
           onClick={handleClose}
           aria-label="Close quote modal"
-          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-[#9CA3AF] hover:text-[#F5F7FF]"
+          className="absolute top-3.5 right-3.5 flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-[#9CA3AF] hover:text-[#F5F7FF] sm:top-4 sm:right-4 sm:h-8 sm:w-8"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
         {!createdQuote ? (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
+            <div className="pr-10">
               <h2 id="quote-modal-title" className="font-display text-2xl font-semibold text-[#F5F7FF]">
                 Request Local Quote
               </h2>
@@ -157,7 +157,7 @@ export function QuoteModal({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Aarav Sharma"
-                  className="h-10 w-full rounded-lg border border-white/12 bg-[#08090D] px-3 text-sm text-[#F5F7FF] focus:border-[#448AFF] focus:outline-none"
+                  className="h-11 w-full rounded-lg border border-white/12 bg-[#08090D] px-3 text-base text-[#F5F7FF] focus:border-[#448AFF] focus:outline-none sm:h-10 sm:text-sm"
                 />
               </div>
               <div className="space-y-1">
@@ -171,7 +171,7 @@ export function QuoteModal({
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   placeholder="aarav@example.com"
-                  className="h-10 w-full rounded-lg border border-white/12 bg-[#08090D] px-3 text-sm text-[#F5F7FF] focus:border-[#448AFF] focus:outline-none"
+                  className="h-11 w-full rounded-lg border border-white/12 bg-[#08090D] px-3 text-base text-[#F5F7FF] focus:border-[#448AFF] focus:outline-none sm:h-10 sm:text-sm"
                 />
               </div>
               <div className="space-y-1">
@@ -184,7 +184,7 @@ export function QuoteModal({
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="+91 98XXX XXXXX"
-                  className="h-10 w-full rounded-lg border border-white/12 bg-[#08090D] px-3 text-sm text-[#F5F7FF] focus:border-[#448AFF] focus:outline-none"
+                  className="h-11 w-full rounded-lg border border-white/12 bg-[#08090D] px-3 text-base text-[#F5F7FF] focus:border-[#448AFF] focus:outline-none sm:h-10 sm:text-sm"
                 />
               </div>
               <div className="space-y-1">
@@ -197,7 +197,7 @@ export function QuoteModal({
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="Bengaluru"
-                  className="h-10 w-full rounded-lg border border-white/12 bg-[#08090D] px-3 text-sm text-[#F5F7FF] focus:border-[#448AFF] focus:outline-none"
+                  className="h-11 w-full rounded-lg border border-white/12 bg-[#08090D] px-3 text-base text-[#F5F7FF] focus:border-[#448AFF] focus:outline-none sm:h-10 sm:text-sm"
                 />
               </div>
             </div>

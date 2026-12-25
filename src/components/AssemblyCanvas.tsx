@@ -298,11 +298,49 @@ export function AssemblyCanvas({
     }
   }, [drawAtFloatFrame, isInitialReady, loadedCount, totalFrames]);
 
+  const lastTouchXRef = useRef<number | null>(null);
+  const lastTouchYRef = useRef<number | null>(null);
+  const touchAxisRef = useRef<'none' | 'x' | 'y'>('none');
+
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     // Allow wheel scrolling directly over the canvas viewport to scrub fluidly at any viewport height
     if (!staticMode && Math.abs(e.deltaY) > 0) {
       onWheelDelta(e.deltaY);
     }
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (staticMode || e.touches.length !== 1) return;
+    lastTouchXRef.current = e.touches[0].clientX;
+    lastTouchYRef.current = e.touches[0].clientY;
+    touchAxisRef.current = 'none';
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (staticMode || e.touches.length !== 1) return;
+    if (lastTouchXRef.current === null || lastTouchYRef.current === null) return;
+
+    const dx = e.touches[0].clientX - lastTouchXRef.current;
+    const dy = e.touches[0].clientY - lastTouchYRef.current;
+
+    if (touchAxisRef.current === 'none') {
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+        touchAxisRef.current = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+    }
+
+    if (touchAxisRef.current === 'x') {
+      lastTouchXRef.current = e.touches[0].clientX;
+      lastTouchYRef.current = e.touches[0].clientY;
+      // Rightward swipe advances frames forward; leftward reverses smoothly
+      onWheelDelta(dx * 2.2);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    lastTouchXRef.current = null;
+    lastTouchYRef.current = null;
+    touchAxisRef.current = 'none';
   };
 
   const sequenceProgressPct = Math.round(
@@ -319,8 +357,12 @@ export function AssemblyCanvas({
       <div
         ref={containerRef}
         onWheel={handleWheel}
-        className={`relative w-full overflow-hidden bg-[#08090D] ${
-          compactMobile ? 'aspect-video' : 'flex-1 min-h-[280px]'
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+        className={`relative w-full touch-pan-y overflow-hidden bg-[#08090D] ${
+          compactMobile ? 'aspect-video' : 'aspect-video lg:aspect-auto lg:flex-1 lg:min-h-[280px]'
         }`}
       >
         {/* Ambient radial depth glow */}
@@ -528,7 +570,7 @@ export function AssemblyCanvas({
       {/* Minimal scrub timeline + GPU-smooth fill bar */}
       <div className="border-t border-white/8 bg-[#11131A]/80 px-4 py-2.5 sm:px-6 sm:py-3">
         <div className="flex flex-col gap-1.5">
-          <div className="relative flex h-5 items-center">
+          <div className="relative flex h-8 items-center lg:h-5">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute right-0 left-0 top-1/2 h-[4px] -translate-y-1/2 overflow-hidden rounded-full bg-white/8"
@@ -548,7 +590,7 @@ export function AssemblyCanvas({
               value={Math.round(displayFrameLabel)}
               onChange={(e) => onScrubFrame(Number(e.target.value))}
               aria-label="Scrub assembly timeline"
-              className="assembly-scrubber relative z-10 w-full"
+              className="assembly-scrubber relative z-10 h-full w-full"
             />
           </div>
 
@@ -572,8 +614,11 @@ export function AssemblyCanvas({
           </div>
         </div>
 
-        <div className="mt-1.5 flex items-center justify-between gap-3 text-[11px] text-[#9CA3AF]">
-          <span className="truncate">
+        <div className="mt-1 flex items-center justify-between gap-3 text-[11px] text-[#9CA3AF]">
+          <span className="truncate lg:hidden">
+            Swipe video or drag slider to animate
+          </span>
+          <span className="hidden truncate lg:inline">
             Scroll anywhere over the scene or page to animate · Fixed showcase; selected parts shown separately.
           </span>
           {isStillLoading && (

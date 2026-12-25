@@ -48,15 +48,15 @@ export function BuilderLayout({
         {/* Left panel: 38% desktop width */}
         <section
           aria-label="Component configurator"
-          className="order-3 w-full bg-[#08090D] pb-20 lg:order-1 lg:flex lg:w-[38%] lg:flex-col lg:overflow-hidden lg:pb-0 xl:w-[37%]"
+          className="order-3 w-full bg-[#08090D] pb-24 lg:order-1 lg:flex lg:w-[38%] lg:flex-col lg:overflow-hidden lg:pb-0 xl:w-[37%]"
         >
           {leftPanel}
         </section>
       </div>
 
-      {/* Compact mobile sticky bottom bar (60px height) */}
-      <div className="no-print fixed inset-x-0 bottom-0 z-30 h-[60px] border-t border-white/10 glass-panel lg:hidden">
-        {mobileFooter}
+      {/* Compact mobile sticky bottom bar respecting iOS safe area */}
+      <div className="no-print pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-white/10 glass-panel lg:hidden">
+        <div className="h-[60px]">{mobileFooter}</div>
       </div>
     </div>
   );

@@ -103,9 +103,11 @@ export function useScrollFrames(): ScrollFramesState {
         }
       }
 
-      for (let idx = 0; idx < remaining.length; idx += batchSize) {
+      // Keep background decoding light on mobile so touch interactions stay snappy
+      const effectiveBatchSize = window.innerWidth < 768 ? Math.min(8, batchSize) : batchSize;
+      for (let idx = 0; idx < remaining.length; idx += effectiveBatchSize) {
         if (cancelled) return;
-        const batch = remaining.slice(idx, idx + batchSize);
+        const batch = remaining.slice(idx, idx + effectiveBatchSize);
         await Promise.all(batch.map(loadSingleFrame));
       }
 

@@ -29,9 +29,9 @@ export function ComponentCard({
             : 'border-white/8 bg-[#11131A] hover:border-white/20 hover:bg-[#191C26]/70'
       }`}
     >
-      <div className="flex gap-3.5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:gap-3.5">
         {/* Uniform dark studio thumbnail with resilient fallback */}
-        <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-lg border border-white/8 bg-[#08090D]">
+        <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-lg border border-white/8 bg-[#08090D] sm:h-20 sm:w-24">
           {!imgError ? (
             <img
               src={product.image}
@@ -61,7 +61,7 @@ export function ComponentCard({
                   </>
                 )}
               </div>
-              <h3 className="mt-0.5 truncate text-sm font-semibold text-[#F5F7FF]">
+              <h3 className="mt-0.5 text-sm font-semibold text-[#F5F7FF] sm:truncate">
                 {product.model}
               </h3>
             </div>
@@ -75,14 +75,14 @@ export function ComponentCard({
 
           <p className="mt-1 text-xs leading-snug text-[#9CA3AF]">{product.shortSpec}</p>
 
-          <div className="mt-2.5 flex items-center justify-between gap-3">
+          <div className="mt-3 flex items-center justify-between gap-3 sm:mt-2.5">
             <CompatibilityBadge status={compatibility.status} compact />
 
             <button
               type="button"
               onClick={() => onSelect(product)}
               aria-pressed={isSelected}
-              className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md px-4 text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-8 sm:px-3 sm:font-medium ${
                 isSelected
                   ? 'bg-[#448AFF]/15 text-[#448AFF] ring-1 ring-[#448AFF]/40'
                   : 'bg-[#F5F7FF] text-[#08090D] hover:bg-[#448AFF]'

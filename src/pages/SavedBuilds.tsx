@@ -135,7 +135,7 @@ export function SavedBuilds({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search saved builds…"
                 aria-label="Search saved builds"
-                className="h-9 w-full rounded-lg border border-white/10 bg-[#11131A] pr-3 pl-9 text-xs text-[#F5F7FF] focus:border-[#448AFF] focus:outline-none"
+                className="h-11 w-full rounded-lg border border-white/10 bg-[#11131A] pr-3 pl-9 text-base text-[#F5F7FF] focus:border-[#448AFF] focus:outline-none sm:h-9 sm:text-xs"
               />
             </div>
           )}
