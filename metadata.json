@@ -1,0 +1,6 @@
+{
+  "name": "RigForge",
+  "description": "Build Your Ultimate Gaming Rig. Interactive custom gaming PC builder with cinematic scroll-based assembly animation, live compatibility validation, and INR pricing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #08090d;
+  --color-slate-deep: #11131a;
+  --color-card-dark: #191c26;
+  --color-electric: #448aff;
+  --color-violet-accent: #8b5cf6;
+  --color-ice: #f5f7ff;
+  --color-muted: #9ca3af;
+}
+
+@layer base {
+  html {
+    background-color: #08090d;
+    color: #f5f7ff;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #08090d;
+    color: #f5f7ff;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #448aff;
+  }
+}
+
+/* Custom restrained dark scrollbars */
+.rig-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.rig-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rig-scroll::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.22);
+  border-radius: 9999px;
+}
+
+.rig-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(68, 138, 255, 0.5);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle glass surface */
+.glass-panel {
+  background: rgba(17, 19, 26, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Custom range scrubber for assembly timeline */
+input[type="range"].assembly-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].assembly-scrubber::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].assembly-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: #448aff;
+  border: 2px solid #f5f7ff;
+  box-shadow: 0 0 12px rgba(68, 138, 255, 0.6);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].assembly-scrubber:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"].assembly-scrubber::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].assembly-scrubber::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #448aff;
+  border: 2px solid #f5f7ff;
+  box-shadow: 0 0 12px rgba(68, 138, 255, 0.6);
+}
+
+/* Editorial chapter headline entrance (compositor-only) */
+@keyframes chapterReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-chapter-reveal {
+  animation: chapterReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Engineering blueprint SVG line-art overlays (144Hz --bp-p custom property) */
+.blueprint-svg .bp-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--bp-p, 1));
+  will-change: stroke-dashoffset;
+}
+
+.blueprint-svg .bp-fade {
+  opacity: var(--bp-p, 1);
+  will-change: opacity;
+}
+
+.blueprint-svg .bp-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  fill: rgba(245, 247, 255, 0.92);
+  opacity: var(--bp-p, 1);
+  paint-order: stroke;
+  stroke: rgba(8, 9, 13, 0.72);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.blueprint-svg .bp-label-accent {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  fill: #8ec0ff;
+  opacity: var(--bp-p, 1);
+  paint-order: stroke;
+  stroke: rgba(8, 9, 13, 0.75);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+/* Only freeze blueprint animations when user explicitly selects Static mode */
+.motion-static .blueprint-svg .bp-draw {
+  stroke-dashoffset: 0 !important;
+}
+
+.motion-static .blueprint-svg .bp-fade,
+.motion-static .blueprint-svg .bp-label,
+.motion-static .blueprint-svg .bp-label-accent {
+  opacity: 1 !important;
+}
+
+.motion-static .animate-chapter-reveal {
+  animation: none !important;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-surface {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .print-muted {
+    color: #475569 !important;
+  }
+}
